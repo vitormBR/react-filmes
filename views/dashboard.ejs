@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<h2 class="mb-4">Olá, <%= currentUser.name %> 👋</h2>
+<div class="row g-3">
+  <% cards.forEach((card) => { %>
+    <div class="col-6 col-md-3">
+      <a href="/<%= card.resourceName %>" class="card card-body stat-card text-center">
+        <span class="total"><%= card.total %></span>
+        <span class="text-secondary"><%= card.label %></span>
+      </a>
+    </div>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>

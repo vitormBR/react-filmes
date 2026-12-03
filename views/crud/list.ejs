@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<% const visibleFields = resource.fields.filter((field) => field.listable !== false); %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0"><%= resource.label %></h2>
+  <% if (can(resourceName, 'create')) { %>
+    <a class="btn btn-warning" href="/<%= resourceName %>/new">+ Novo(a) <%= resource.singular %></a>
+  <% } %>
+</div>
+<div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr>
+        <th>#</th>
+        <% visibleFields.forEach((field) => { %><th><%= field.label %></th><% }) %>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (records.length === 0) { %>
+        <tr><td colspan="<%= visibleFields.length + 2 %>" class="text-center text-secondary py-4">Nenhum registro cadastrado.</td></tr>
+      <% } %>
+      <% records.forEach((record) => { %>
+        <tr>
+          <td><%= record.id %></td>
+          <% visibleFields.forEach((field) => { %><td><%= formatCell(record, field) %></td><% }) %>
+          <td class="text-end">
+            <% if (can(resourceName, 'update')) { %>
+              <a class="btn btn-sm btn-outline-light" href="/<%= resourceName %>/<%= record.id %>/edit">Editar</a>
+            <% } %>
+            <% if (can(resourceName, 'delete')) { %>
+              <form method="POST" action="/<%= resourceName %>/<%= record.id %>/delete" class="d-inline"
+                    onsubmit="return confirm('Excluir este registro?')">
+                <button class="btn btn-sm btn-outline-danger">Excluir</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

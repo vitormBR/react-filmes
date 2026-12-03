@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<div class="container text-center py-5">
+    <h1 class="display-3 text-warning">
+        <%= status || 500 %>
+    </h1>
+
+    <p class="lead">
+        <%= message || 'Ocorreu um erro inesperado.' %>
+    </p>
+
+    <a href="/" class="btn btn-warning">
+        Voltar ao início
+    </a>
+</div>
+
+<%- include('partials/footer') %>

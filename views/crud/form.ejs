@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<h2 class="mb-4"><%= record ? 'Editar' : 'Novo(a)' %> <%= resource.singular %></h2>
+<form method="POST" class="card card-body"
+      action="<%= record ? `/${resourceName}/${record.id}/update` : `/${resourceName}` %>">
+  <% resource.fields.forEach((field) => {
+       const value = fieldValue(record, field);
+       const isRequired = field.required && !(field.type === 'password' && record); %>
+    <div class="mb-3">
+      <label class="form-label" for="<%= field.name %>"><%= field.label %></label>
+
+      <% if (field.type === 'select' || field.type === 'multiselect') { %>
+        <select class="form-select" id="<%= field.name %>" name="<%= field.name %>"
+                <%= field.type === 'multiselect' ? 'multiple size=5' : '' %> <%= isRequired ? 'required' : '' %>>
+          <% if (field.type === 'select') { %><option value="">Selecione...</option><% } %>
+          <% options[field.name].forEach((option) => { %>
+            <option value="<%= option.id %>"
+              <%= [].concat(value).map(String).includes(String(option.id)) ? 'selected' : '' %>>
+              <%= option[field.options.labelField] %>
+            </option>
+          <% }) %>
+        </select>
+        <% if (field.type === 'multiselect') { %><div class="form-text">Segure Ctrl (ou Cmd) para selecionar vários.</div><% } %>
+
+      <% } else if (field.type === 'textarea') { %>
+        <textarea class="form-control" id="<%= field.name %>" name="<%= field.name %>" rows="4"><%= value %></textarea>
+
+      <% } else { %>
+        <input class="form-control" id="<%= field.name %>" name="<%= field.name %>"
+               type="<%= field.type %>" value="<%= value %>" <%= isRequired ? 'required' : '' %>
+               <%= field.type === 'password' && record ? 'placeholder="Deixe em branco para manter"' : '' %>>
+      <% } %>
+    </div>
+  <% }) %>
+  <div class="d-flex gap-2">
+    <button class="btn btn-warning">Salvar</button>
+    <a class="btn btn-outline-secondary" href="/<%= resourceName %>">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
